@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>iSeekPro | Ultra Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #fbfbfd; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.4); border-radius: 28px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); }
+        .log-area { font-family: 'Menlo', monospace; font-size: 11px; }
+        .progress-bar { transition: width 0.3s ease; }
+    </style>
+</head>
+<body>
+
+<div class="glass max-w-5xl w-full p-8 flex flex-col md:flex-row gap-8">
+    
+    <div class="flex-1 space-y-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800 tracking-tight">iSeekPro Validator</h1>
+            <p class="text-gray-400 text-sm">Versão Premium 2026</p>
+        </div>
+
+        <div class="bg-white/50 p-5 rounded-2xl border border-gray-100">
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Teste Rápido</span>
+            <div class="grid grid-cols-2 gap-3 mt-3">
+                <input type="text" id="sEmail" placeholder="E-mail" class="p-3 bg-white border border-gray-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-400">
+                <input type="password" id="sPass" placeholder="Senha" class="p-3 bg-white border border-gray-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <button onclick="checkIndividual()" class="w-full mt-3 py-2 bg-blue-500 text-white text-xs font-bold rounded-xl hover:bg-blue-600 transition-all">CHECK SINGLE</button>
+        </div>
+
+        <div class="bg-white/50 p-5 rounded-2xl border border-gray-100">
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Bulk Check (email|senha)</span>
+            <textarea id="listaInput" class="w-full h-40 mt-3 p-4 bg-white border border-gray-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-gray-300 font-mono" placeholder="user@mail.com|pass123"></textarea>
+            <button id="btnBulk" onclick="iniciarBulkCheck()" class="w-full mt-4 py-4 bg-black text-white font-semibold rounded-xl hover:shadow-lg active:scale-[0.98] transition-all">INICIAR LISTA</button>
+        </div>
+    </div>
+
+    <div class="w-full md:w-80 space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-green-50 p-4 rounded-2xl border border-green-100 text-center">
+                <p class="text-[10px] font-bold text-green-600 uppercase">Live</p>
+                <p id="countLive" class="text-2xl font-bold text-green-700">0</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded-2xl border border-red-100 text-center">
+                <p class="text-[10px] font-bold text-red-600 uppercase">Die</p>
+                <p id="countDie" class="text-2xl font-bold text-red-700">0</p>
+            </div>
+        </div>
+
+        <div class="bg-white/50 p-4 rounded-2xl border border-gray-100">
+            <div class="flex justify-between text-[10px] font-bold text-gray-400 uppercase mb-2">
+                <span>Progresso</span>
+                <span id="txtPct">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden">
+                <div id="barra" class="progress-bar bg-blue-500 h-full w-0"></div>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-2xl p-4 h-64 flex flex-col">
+            <span class="text-[10px] font-bold text-gray-500 uppercase mb-2">Live Logs</span>
+            <div id="logs" class="log-area flex-1 overflow-y-auto space-y-1 text-green-400 custom-scrollbar">
+                <div class="text-gray-600 italic">Aguardando início...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
